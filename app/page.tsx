@@ -1,52 +1,17 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import Link from "next/link";
+import { useRef, useState } from "react";
 import {
   AnimatePresence,
   LayoutGroup,
-  MotionConfig,
   motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
 } from "motion/react";
-
-const products = [
-  {
-    id: "01985",
-    name: "Sol 01",
-    type: "Sculpted acetate",
-    price: "$185",
-    category: "Sun",
-    image: "/img/products/kelen%2001985/1.png",
-    tone: "sand",
-  },
-  {
-    id: "01992",
-    name: "Forma 02",
-    type: "Brushed gold · polarized",
-    price: "$210",
-    category: "Sun",
-    image: "/img/products/kelen%2001992/1.png",
-    tone: "stone",
-  },
-  {
-    id: "02002",
-    name: "Sol 03",
-    type: "Sculpted acetate",
-    price: "$185",
-    category: "Sun",
-    image: "/img/products/kelen%2002002/1.png",
-    tone: "moss",
-  },
-  {
-    id: "58035",
-    name: "Forma 04",
-    type: "Optical · stainless steel",
-    price: "$195",
-    category: "Optical",
-    image: "/img/products/kelen%2058035/1.png",
-    tone: "rose",
-  },
-];
+import { products } from "./products";
 
 const filters = ["All frames", "Sun", "Optical"] as const;
 type Filter = (typeof filters)[number];
@@ -64,10 +29,46 @@ function ArrowIcon({ diagonal = false }: { diagonal?: boolean }) {
 }
 
 export default function Home() {
+  const heroRef = useRef<HTMLElement>(null);
   const [activeFilter, setActiveFilter] = useState<Filter>("All frames");
   const [bagCount, setBagCount] = useState(0);
   const [saved, setSaved] = useState<string[]>([]);
   const [menuOpen, setMenuOpen] = useState(false);
+  const shouldReduceMotion = useReducedMotion();
+  const { scrollYProgress: heroProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end end"],
+  });
+  const glassesScale = useTransform(
+    heroProgress,
+    [0, 0.72, 1],
+    shouldReduceMotion ? [1, 1, 1] : [1, 1.9, 2.2],
+  );
+  const glassesY = useTransform(
+    heroProgress,
+    [0, 1],
+    shouldReduceMotion ? [0, 0] : [0, -28],
+  );
+  const glassesRotate = useTransform(
+    heroProgress,
+    [0, 1],
+    shouldReduceMotion ? [0, 0] : [0, -3],
+  );
+  const copyOpacity = useTransform(
+    heroProgress,
+    [0, 0.42, 0.76, 1],
+    shouldReduceMotion ? [1, 1, 1, 1] : [1, 0.82, 0, 0],
+  );
+  const copyY = useTransform(
+    heroProgress,
+    [0, 1],
+    shouldReduceMotion ? [0, 0] : [0, -48],
+  );
+  const detailsOpacity = useTransform(
+    heroProgress,
+    [0, 0.5, 0.82, 1],
+    shouldReduceMotion ? [1, 1, 1, 1] : [1, 1, 0, 0],
+  );
 
   const visibleProducts =
     activeFilter === "All frames"
@@ -75,13 +76,22 @@ export default function Home() {
       : products.filter((product) => product.category === activeFilter);
 
   return (
-    <MotionConfig reducedMotion="user">
       <main>
-        <div className="announcement">
+        <motion.div
+          className="announcement"
+          initial={{ opacity: 0, y: -8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45 }}
+        >
           Complimentary shipping on every frame <span>—</span> made to be kept
-        </div>
+        </motion.div>
 
-        <header className="site-header">
+        <motion.header
+          className="site-header"
+          initial={{ opacity: 0, y: -12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, delay: 0.08 }}
+        >
           <button
             aria-label={menuOpen ? "Close navigation" : "Open navigation"}
             aria-expanded={menuOpen}
@@ -92,12 +102,12 @@ export default function Home() {
             <span />
           </button>
           <nav className={`main-nav${menuOpen ? " is-open" : ""}`}>
-            <a href="#collection" onClick={() => setMenuOpen(false)}>
+            <motion.a href="#collection" onClick={() => setMenuOpen(false)} whileHover={{ y: -2 }}>
               Shop frames
-            </a>
-            <a href="#our-way" onClick={() => setMenuOpen(false)}>
+            </motion.a>
+            <motion.a href="#our-way" onClick={() => setMenuOpen(false)} whileHover={{ y: -2 }}>
               Our way
-            </a>
+            </motion.a>
           </nav>
           <a className="wordmark" href="#" aria-label="Kelen Eyewear home">
             KELEN<span>®</span>
@@ -110,59 +120,95 @@ export default function Home() {
               Bag <span>{String(bagCount).padStart(2, "0")}</span>
             </a>
           </div>
-        </header>
+        </motion.header>
 
-        <section className="hero" aria-labelledby="hero-title">
-          <div className="hero-grain" />
-          <div className="hero-topline">
-            <span>Independent eyewear</span>
-            <span>Designed for your everyday</span>
+        <section className="hero" ref={heroRef} aria-labelledby="hero-title">
+          <div className="hero-stage">
+            <div className="hero-grain" />
+            <motion.div
+              className="hero-topline"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.75, delay: 0.45 }}
+            >
+              <motion.div className="hero-topline-content" style={{ opacity: detailsOpacity }}>
+                <span>Independent eyewear</span>
+                <span>Designed for your everyday</span>
+              </motion.div>
+            </motion.div>
+            <motion.div className="hero-copy" style={{ opacity: copyOpacity, y: copyY }}>
+              <motion.div
+                initial={{ opacity: 0, y: 28 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.9, ease: [0.2, 0.7, 0.2, 1] }}
+              >
+                <p className="eyebrow"><span /> The everyday, in a new light</p>
+                <h1 id="hero-title">
+                  See things
+                  <br />
+                  <em>differently.</em>
+                </h1>
+                <p className="hero-description">
+                  Considered frames for wherever
+                  <br className="desktop-break" /> the day takes you.
+                </p>
+                <motion.a
+                  className="button button-dark hero-cta"
+                  href="#collection"
+                  whileHover={{ y: -3 }}
+                  whileTap={{ scale: 0.98 }}
+                >
+                  Explore the collection <ArrowIcon />
+                </motion.a>
+              </motion.div>
+            </motion.div>
+            <motion.div
+              className="hero-image-wrap"
+              style={{ scale: glassesScale, y: glassesY, rotate: glassesRotate }}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 1.15, delay: 0.18, ease: [0.2, 0.7, 0.2, 1] }}
+            >
+              <Image
+                src={products[1].image}
+                alt="Forma 02 gold-frame sunglasses with dark lenses"
+                fill
+                priority
+                sizes="(max-width: 700px) 100vw, 100vh"
+                className="hero-product-image"
+              />
+            </motion.div>
+            <motion.div
+              className="hero-product-note"
+              initial={{ opacity: 0, x: 12 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.55, delay: 0.8 }}
+            >
+              <motion.div className="hero-product-note-content" style={{ opacity: detailsOpacity }}>
+                <span className="note-line" />
+                <span>Forma 02</span>
+                <span>Made for the long way home</span>
+              </motion.div>
+            </motion.div>
+            <motion.a
+              className="scroll-cue"
+              href="#collection"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.5, delay: 0.9 }}
+            >
+              <motion.span style={{ opacity: detailsOpacity }}>Scroll to discover</motion.span>
+              <motion.span className="scroll-cue-line" style={{ opacity: detailsOpacity }} />
+            </motion.a>
+            <motion.span
+              className="hero-index"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.5, delay: 0.9 }}
+            >
+              <motion.span style={{ opacity: detailsOpacity }}>01 / 04</motion.span>
+            </motion.span>
           </div>
-          <motion.div
-            className="hero-copy"
-            initial={{ opacity: 0, y: 28 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, ease: [0.2, 0.7, 0.2, 1] }}
-          >
-            <p className="eyebrow"><span /> The everyday, in a new light</p>
-            <h1 id="hero-title">
-              See things
-              <br />
-              <em>differently.</em>
-            </h1>
-            <p className="hero-description">
-              Considered frames for wherever
-              <br className="desktop-break" /> the day takes you.
-            </p>
-            <a className="button button-dark hero-cta" href="#collection">
-              Explore the collection <ArrowIcon />
-            </a>
-          </motion.div>
-          <motion.div
-            className="hero-image-wrap"
-            initial={{ opacity: 0, y: 70, scale: 0.94 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ duration: 1.15, delay: 0.18, ease: [0.2, 0.7, 0.2, 1] }}
-          >
-            <Image
-              src="/img/products/kelen%2001992/1.png"
-              alt="Forma 02 gold-frame sunglasses with dark lenses"
-              fill
-              priority
-              sizes="(max-width: 700px) 118vw, 88vw"
-              className="hero-product-image"
-            />
-          </motion.div>
-          <div className="hero-product-note">
-            <span className="note-line" />
-            <span>Forma 02</span>
-            <span>Made for the long way home</span>
-          </div>
-          <a className="scroll-cue" href="#collection">
-            <span>Scroll to discover</span>
-            <span className="scroll-cue-line" />
-          </a>
-          <span className="hero-index">01 / 04</span>
         </section>
 
         <section className="intro-band" aria-label="Our philosophy">
@@ -176,7 +222,16 @@ export default function Home() {
             <br />
             <em>It earns a second look.</em>
           </motion.p>
-          <span className="intro-mark" aria-hidden="true">K.</span>
+          <motion.span
+            className="intro-mark"
+            aria-hidden="true"
+            initial={{ opacity: 0, rotate: -12 }}
+            whileInView={{ opacity: 1, rotate: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+          >
+            K.
+          </motion.span>
         </section>
 
         <section className="collection-section" id="collection">
@@ -190,20 +245,27 @@ export default function Home() {
               <p className="eyebrow"><span /> The considered collection</p>
               <h2>Find your <em>frame.</em></h2>
             </motion.div>
-            <p className="section-caption">
+            <motion.p
+              className="section-caption"
+              initial={{ opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.55, delay: 0.12 }}
+            >
               A few good things, made to go
               <br /> everywhere with you.
-            </p>
+            </motion.p>
           </div>
 
           <LayoutGroup>
             <div className="filter-list" role="group" aria-label="Filter frames">
               {filters.map((filter) => (
-                <button
+                <motion.button
                   className={`filter-button${activeFilter === filter ? " active" : ""}`}
                   key={filter}
                   onClick={() => setActiveFilter(filter)}
                   aria-pressed={activeFilter === filter}
+                  whileTap={{ scale: 0.96 }}
                 >
                   {filter}
                   {activeFilter === filter && (
@@ -213,7 +275,7 @@ export default function Home() {
                       transition={{ type: "spring", stiffness: 420, damping: 32 }}
                     />
                   )}
-                </button>
+                </motion.button>
               ))}
             </div>
           </LayoutGroup>
@@ -230,6 +292,7 @@ export default function Home() {
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: 12 }}
+                    whileHover={{ y: -4 }}
                     transition={{
                       duration: 0.42,
                       delay: index * 0.07,
@@ -237,13 +300,19 @@ export default function Home() {
                     }}
                   >
                     <div className={`product-image ${product.tone}`}>
-                      <Image
-                        src={product.image}
-                        alt={`${product.name} ${product.type.toLowerCase()} eyewear`}
-                        fill
-                        sizes="(max-width: 700px) 92vw, (max-width: 1050px) 45vw, 24vw"
-                      />
-                      <button
+                      <Link
+                        className="product-image-link"
+                        href={`/products/${product.id}`}
+                        aria-label={`View ${product.name}`}
+                      >
+                        <Image
+                          src={product.image}
+                          alt={`${product.name} ${product.type.toLowerCase()} eyewear`}
+                          fill
+                          sizes="(max-width: 700px) 92vw, (max-width: 1050px) 45vw, 24vw"
+                        />
+                      </Link>
+                      <motion.button
                         className={`save-button${isSaved ? " is-saved" : ""}`}
                         aria-label={isSaved ? `Remove ${product.name} from saved frames` : `Save ${product.name}`}
                         aria-pressed={isSaved}
@@ -254,11 +323,12 @@ export default function Home() {
                               : [...current, product.id],
                           )
                         }
+                        whileTap={{ scale: 0.88 }}
                       >
                         <svg viewBox="0 0 20 20" fill={isSaved ? "currentColor" : "none"} aria-hidden="true">
                           <path d="M10 17s-6.5-3.8-6.5-8.3A3.7 3.7 0 0 1 10 6.8a3.7 3.7 0 0 1 6.5 1.9C16.5 13.2 10 17 10 17Z" />
                         </svg>
-                      </button>
+                      </motion.button>
                       <motion.button
                         className="quick-add"
                         whileHover={{ y: -3 }}
@@ -271,10 +341,14 @@ export default function Home() {
                     </div>
                     <div className="product-meta">
                       <div>
-                        <h3>{product.name}</h3>
+                        <Link className="product-title-link" href={`/products/${product.id}`}>
+                          <h3>{product.name}</h3>
+                        </Link>
                         <p>{product.type}</p>
                       </div>
-                      <span>{product.price}</span>
+                      <Link className="product-view-link" href={`/products/${product.id}`}>
+                        Discover <ArrowIcon diagonal />
+                      </Link>
                     </div>
                   </motion.article>
                 );
@@ -287,15 +361,29 @@ export default function Home() {
         </section>
 
         <section className="story-section" id="our-way">
-          <div className="story-image">
+          <motion.div
+            className="story-image"
+            initial={{ opacity: 0, scale: 0.97 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.75, ease: [0.2, 0.7, 0.2, 1] }}
+          >
             <Image
-              src="/img/products/kelen%2002002/1.png"
+              src={products[2].image}
               alt="A closer look at the sculpted acetate Sol 03 frame"
               fill
               sizes="(max-width: 700px) 100vw, 50vw"
             />
-            <span className="story-image-label">A study in shape · 002</span>
-          </div>
+            <motion.span
+              className="story-image-label"
+              initial={{ opacity: 0, y: 8 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.45, delay: 0.25 }}
+            >
+              A study in shape · 002
+            </motion.span>
+          </motion.div>
           <motion.div
             className="story-copy"
             initial={{ opacity: 0, x: 28 }}
@@ -317,15 +405,50 @@ export default function Home() {
           </motion.div>
         </section>
 
-        <section className="closing-note" id="newsletter">
-          <span className="closing-star" aria-hidden="true">✳</span>
-          <p>Good days look good on you.</p>
-          <a className="button button-outline" href="#collection">
+        <motion.section
+          className="closing-note"
+          id="newsletter"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.35 }}
+          variants={{
+            hidden: {},
+            visible: { transition: { staggerChildren: 0.12 } },
+          }}
+        >
+          <motion.span
+            className="closing-star"
+            aria-hidden="true"
+            variants={{ hidden: { opacity: 0, scale: 0.6 }, visible: { opacity: 1, scale: 1 } }}
+            transition={{ duration: 0.4 }}
+          >
+            ✳
+          </motion.span>
+          <motion.p
+            variants={{ hidden: { opacity: 0, y: 16 }, visible: { opacity: 1, y: 0 } }}
+            transition={{ duration: 0.5 }}
+          >
+            Good days look good on you.
+          </motion.p>
+          <motion.a
+            className="button button-outline"
+            href="#collection"
+            variants={{ hidden: { opacity: 0, y: 12 }, visible: { opacity: 1, y: 0 } }}
+            transition={{ duration: 0.45 }}
+            whileHover={{ y: -3 }}
+            whileTap={{ scale: 0.98 }}
+          >
             Find your frame <ArrowIcon />
-          </a>
-        </section>
+          </motion.a>
+        </motion.section>
 
-        <footer className="site-footer">
+        <motion.footer
+          className="site-footer"
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.55 }}
+        >
           <a className="wordmark footer-wordmark" href="#" aria-label="Kelen Eyewear home">
             KELEN<span>®</span>
           </a>
@@ -335,8 +458,7 @@ export default function Home() {
             <a href="#our-way">Made with intention</a>
             <a href="#collection">Back to the good stuff ↑</a>
           </div>
-        </footer>
+        </motion.footer>
       </main>
-    </MotionConfig>
   );
 }
