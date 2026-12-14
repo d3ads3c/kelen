@@ -33,7 +33,7 @@ export default function ProductDetails({ product }: { product: Product }) {
           KELEN<span>®</span>
         </Link>
         <motion.div whileHover={{ y: -2 }}>
-          <Link className="about-link" href="/#our-way">Our way</Link>
+          <Link className="about-link" href="/guarantee">Guarantee</Link>
         </motion.div>
       </motion.header>
 
@@ -144,7 +144,7 @@ export default function ProductDetails({ product }: { product: Product }) {
         <p>Independent by nature. Kelen by design.</p>
         <div className="footer-bottom">
           <span>© Kelen Eyewear 2025</span>
-          <Link href="/#our-way">Made with intention</Link>
+          <Link href="/guarantee">Guarantee</Link>
           <Link href="/#collection">Back to the good stuff ↑</Link>
         </div>
       </motion.footer>

@@ -108,11 +108,17 @@ export default function Home() {
             <motion.a href="#our-way" onClick={() => setMenuOpen(false)} whileHover={{ y: -2 }}>
               Our way
             </motion.a>
+            <Link href="/guarantee" onClick={() => setMenuOpen(false)}>
+              Guarantee
+            </Link>
           </nav>
           <a className="wordmark" href="#" aria-label="Kelen Eyewear home">
             KELEN<span>®</span>
           </a>
           <div className="header-actions">
+            <Link className="about-link" href="/guarantee">
+              Guarantee
+            </Link>
             <a className="about-link" href="#our-way">
               About Kelen
             </a>
@@ -456,7 +462,7 @@ export default function Home() {
           <div className="footer-bottom">
             <span>© Kelen Eyewear 2025</span>
             <a href="#our-way">Made with intention</a>
-            <a href="#collection">Back to the good stuff ↑</a>
+            <Link href="/guarantee">Guarantee</Link>
           </div>
         </motion.footer>
       </main>

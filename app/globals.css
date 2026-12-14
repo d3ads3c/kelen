@@ -857,6 +857,294 @@ h2 em,
   border-top: 1px solid var(--line);
 }
 
+.guarantee-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.guarantee-header {
+  border-bottom: 1px solid var(--line);
+}
+
+.guarantee-content {
+  width: min(100% - 48px, 1020px);
+  margin: 0 auto;
+  padding: clamp(62px, 9vw, 116px) 0 100px;
+  flex: 1;
+}
+
+.guarantee-intro {
+  max-width: 630px;
+  margin: 0 auto 46px;
+  text-align: center;
+}
+
+.guarantee-intro .eyebrow {
+  justify-content: center;
+}
+
+.guarantee-intro h1 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(56px, 8vw, 88px);
+  font-weight: 400;
+  line-height: 0.88;
+  letter-spacing: -0.07em;
+}
+
+.guarantee-intro h1 em {
+  color: var(--olive);
+  font-weight: 400;
+}
+
+.guarantee-description {
+  max-width: 400px;
+  margin: 24px auto 0;
+  color: #68675e;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.guarantee-lookup-card {
+  padding: clamp(22px, 5vw, 48px);
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.guarantee-form label {
+  display: block;
+  margin-bottom: 12px;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.guarantee-input-row {
+  display: flex;
+  gap: 10px;
+}
+
+.guarantee-input-row input {
+  min-width: 0;
+  min-height: 49px;
+  flex: 1;
+  padding: 0 15px;
+  border: 1px solid rgba(41, 41, 31, 0.25);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+}
+
+.guarantee-input-row input:focus {
+  outline: 2px solid var(--olive);
+  outline-offset: 2px;
+}
+
+.guarantee-submit {
+  min-width: 190px;
+  justify-content: space-between;
+  border-radius: 2px;
+  background: #2e2f26;
+  color: #f8f6ef;
+  cursor: pointer;
+}
+
+.guarantee-submit:hover {
+  background: var(--olive);
+}
+
+.guarantee-hint {
+  margin: 11px 0 0;
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.guarantee-result {
+  margin-top: 28px;
+  padding: 22px 0 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  border-top: 1px solid var(--line);
+}
+
+.guarantee-result-mark {
+  width: 25px;
+  height: 25px;
+  flex: 0 0 25px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #e4e6d9;
+  color: #5f654b;
+  font-size: 12px;
+}
+
+.guarantee-result.is-missing .guarantee-result-mark {
+  background: #eee3d7;
+  color: #8b5f3d;
+}
+
+.guarantee-result h2 {
+  margin: 0 0 8px;
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 400;
+}
+
+.guarantee-result > div > p:not(.guarantee-result-label) {
+  max-width: 530px;
+  margin: 0 0 15px;
+  color: #68675e;
+  font-size: 10px;
+  line-height: 1.8;
+}
+
+.guarantee-result .text-link {
+  margin-top: 9px;
+}
+
+.guarantee-result-label,
+.guarantee-product-code {
+  margin: 0 0 8px;
+  color: var(--olive);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.guarantee-demo-disclaimer {
+  margin: 0 0 16px;
+  color: #8b5f3d;
+  font-size: 9px;
+  line-height: 1.6;
+}
+
+.guarantee-product-info {
+  display: grid;
+  grid-template-columns: minmax(100px, 160px) 1fr;
+  gap: 24px;
+}
+
+.guarantee-product-image {
+  position: relative;
+  min-height: 160px;
+  align-self: start;
+  background: linear-gradient(145deg, #e6e1d7, #f1eee7);
+}
+
+.guarantee-product-image img {
+  object-fit: contain;
+}
+
+.guarantee-product-info h2 {
+  margin-bottom: 5px;
+  font-size: 29px;
+}
+
+.guarantee-product-type {
+  margin: 0;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.guarantee-product-description {
+  margin-top: 15px !important;
+}
+
+.guarantee-product-details {
+  margin: 0 0 14px;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  list-style: none;
+}
+
+.guarantee-product-details li {
+  color: #68675e;
+  font-size: 9px;
+}
+
+.guarantee-product-details li::before {
+  content: "+";
+  margin-right: 7px;
+  color: var(--olive);
+}
+
+.guarantee-record-grid {
+  margin: 20px 0 22px;
+  padding: 16px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px 22px;
+  background: #eeece4;
+}
+
+.guarantee-record-grid div {
+  min-width: 0;
+}
+
+.guarantee-record-grid dt {
+  margin-bottom: 6px;
+  color: var(--muted);
+  font-size: 8px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.guarantee-record-grid dd {
+  margin: 0;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.guarantee-status {
+  color: #5f654b;
+}
+
+.guarantee-status.is-expired {
+  color: #8b5f3d;
+}
+
+.guarantee-note {
+  max-width: 610px;
+  margin: 48px auto 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.guarantee-note-mark {
+  color: var(--olive);
+  font-family: var(--font-serif);
+  font-size: 25px;
+  font-style: italic;
+}
+
+.guarantee-note h2 {
+  margin: 2px 0 8px;
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 400;
+}
+
+.guarantee-note p {
+  max-width: 520px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 9px;
+  line-height: 1.8;
+}
+
+.guarantee-footer {
+  border-top: 1px solid var(--line);
+}
+
 .text-link {
   display: inline-flex;
   align-items: center;
@@ -1393,6 +1681,11 @@ h2 em,
     font-size: 8px;
   }
 
+  .product-page-header .about-link,
+  .guarantee-header .about-link {
+    display: block;
+  }
+
   .product-breadcrumb {
     padding: 17px 5%;
     gap: 8px;
@@ -1435,6 +1728,53 @@ h2 em,
   }
 
   .product-page-footer {
+    padding-right: 6%;
+    padding-left: 6%;
+  }
+
+  .guarantee-header {
+    padding-right: 5%;
+    padding-left: 5%;
+  }
+
+  .guarantee-header .back-link,
+  .guarantee-header .about-link {
+    font-size: 8px;
+  }
+
+  .guarantee-content {
+    width: calc(100% - 34px);
+    padding: 58px 0 70px;
+  }
+
+  .guarantee-intro {
+    margin-bottom: 34px;
+  }
+
+  .guarantee-input-row {
+    flex-direction: column;
+  }
+
+  .guarantee-submit {
+    width: 100%;
+  }
+
+  .guarantee-product-info {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .guarantee-record-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px 12px;
+  }
+
+  .guarantee-product-image {
+    min-height: 0;
+    aspect-ratio: 1.35;
+  }
+
+  .guarantee-footer {
     padding-right: 6%;
     padding-left: 6%;
   }
