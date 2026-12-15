@@ -27,10 +27,17 @@ export default function ProductDetails({ product }: { product: Product }) {
         transition={{ duration: 0.55 }}
       >
         <motion.div whileHover={{ x: -3 }}>
-          <Link className="back-link" href="/#collection">← Collection</Link>
+          <Link className="back-link" href="/shop">← All frames</Link>
         </motion.div>
         <Link className="wordmark" href="/" aria-label="Kelen Eyewear home">
-          KELEN<span>®</span>
+          <Image
+            className="wordmark-logo"
+            src="/img/logo/main-logo.png"
+            alt=""
+            width={1302}
+            height={256}
+            sizes="132px"
+          />
         </Link>
         <motion.div whileHover={{ y: -2 }}>
           <Link className="about-link" href="/guarantee">Guarantee</Link>
@@ -43,7 +50,7 @@ export default function ProductDetails({ product }: { product: Product }) {
         animate={{ opacity: 1, x: 0 }}
         transition={{ duration: 0.45, delay: 0.15 }}
       >
-        <Link href="/">Home</Link><span>/</span><Link href="/#collection">Frames</Link><span>/</span>{product.name}
+        <Link href="/">Home</Link><span>/</span><Link href="/shop">Frames</Link><span>/</span>{product.name}
       </motion.div>
 
       <section className="product-detail-layout">
@@ -126,8 +133,8 @@ export default function ProductDetails({ product }: { product: Product }) {
               <p key={detail}><span aria-hidden="true">+</span>{detail}</p>
             ))}
           </motion.div>
-          <Link className="text-link product-back-collection" href="/#collection">
-            Back to the collection <span aria-hidden="true">→</span>
+          <Link className="text-link product-back-collection" href="/shop">
+            Back to all frames <span aria-hidden="true">→</span>
           </Link>
         </motion.div>
       </section>
@@ -139,13 +146,20 @@ export default function ProductDetails({ product }: { product: Product }) {
         transition={{ duration: 0.5 }}
       >
         <Link className="wordmark footer-wordmark" href="/" aria-label="Kelen Eyewear home">
-          KELEN<span>®</span>
+          <Image
+            className="wordmark-logo"
+            src="/img/logo/main-logo.png"
+            alt=""
+            width={1302}
+            height={256}
+            sizes="110px"
+          />
         </Link>
         <p>Independent by nature. Kelen by design.</p>
         <div className="footer-bottom">
           <span>© Kelen Eyewear 2025</span>
           <Link href="/guarantee">Guarantee</Link>
-          <Link href="/#collection">Back to the good stuff ↑</Link>
+          <Link href="/shop">Back to the good stuff ↑</Link>
         </div>
       </motion.footer>
     </main>

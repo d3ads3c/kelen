@@ -22,6 +22,7 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
@@ -101,19 +102,14 @@ button {
 
 .wordmark {
   position: relative;
-  font-family: var(--font-serif);
-  font-size: 23px;
-  line-height: 1;
-  letter-spacing: 0.13em;
+  width: 132px;
+  display: inline-flex;
 }
 
-.wordmark span {
-  position: absolute;
-  top: 0;
-  right: -9px;
-  font-family: var(--font-sans);
-  font-size: 7px;
-  letter-spacing: 0;
+.wordmark-logo {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .header-actions {
@@ -300,9 +296,9 @@ h2 em,
 .hero-image-wrap {
   position: absolute;
   z-index: 1;
-  inset: 0;
+  inset: 0 0 0 42%;
   pointer-events: none;
-  transform-origin: 50% 54%;
+  transform-origin: 70% 54%;
 }
 
 .hero-product-image {
@@ -416,6 +412,74 @@ h2 em,
   background: #ebe8df;
 }
 
+.shop-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.shop-header {
+  border-bottom: 1px solid var(--line);
+}
+
+.shop-content {
+  width: min(100%, 1600px);
+  margin: 0 auto;
+  padding: clamp(58px, 8vw, 100px) 7.5% 108px;
+  flex: 1;
+}
+
+.shop-heading {
+  margin-bottom: 44px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+.shop-heading .eyebrow {
+  margin-bottom: 17px;
+}
+
+.shop-heading h1 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(50px, 7vw, 84px);
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: -0.07em;
+}
+
+.shop-heading h1 em {
+  color: var(--olive);
+  font-weight: 400;
+}
+
+.shop-heading > p {
+  max-width: 290px;
+  margin: 0 0 4px;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.8;
+}
+
+.shop-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+}
+
+.shop-controls .filter-list {
+  margin-bottom: 16px;
+}
+
+.shop-result-count {
+  margin: 0;
+  color: var(--muted);
+  font-size: 9px;
+}
+
 .section-heading {
   display: flex;
   align-items: flex-end;
@@ -481,6 +545,7 @@ h2 em,
 }
 
 .product-grid {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 12px;
@@ -1233,6 +1298,194 @@ h2 em,
   writing-mode: vertical-rl;
 }
 
+.values-section {
+  padding: clamp(76px, 10vw, 138px) 9%;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(48px, 9vw, 140px);
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(161, 154, 127, 0.12), transparent 40%),
+    #33352c;
+  color: #f5f2eb;
+}
+
+.values-intro {
+  max-width: 470px;
+}
+
+.values-section .eyebrow {
+  color: #b7b69d;
+}
+
+.values-section .eyebrow > span {
+  background: #b7b69d;
+}
+
+.values-intro h2 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(43px, 5vw, 68px);
+  font-weight: 400;
+  line-height: 0.96;
+  letter-spacing: -0.065em;
+}
+
+.values-intro h2 em {
+  color: #c1bba4;
+  font-weight: 400;
+}
+
+.values-description {
+  max-width: 350px;
+  margin: 24px 0 27px;
+  color: #c2c0b5;
+  font-size: 11px;
+  line-height: 1.85;
+}
+
+.values-link {
+  border-color: rgba(245, 242, 235, 0.42);
+}
+
+.values-link:hover {
+  color: #d3c9a9;
+}
+
+.values-list {
+  min-width: 0;
+}
+
+.values-card {
+  padding: 23px 0;
+  display: grid;
+  grid-template-columns: 35px minmax(0, 1fr) 20px;
+  align-items: start;
+  gap: 14px;
+  border-top: 1px solid rgba(245, 242, 235, 0.2);
+}
+
+.values-card:last-child {
+  border-bottom: 1px solid rgba(245, 242, 235, 0.2);
+}
+
+.values-number,
+.values-mark {
+  padding-top: 3px;
+  color: #b7b69d;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+}
+
+.values-card h3 {
+  margin: 0 0 7px;
+  font-family: var(--font-serif);
+  font-size: 21px;
+  font-weight: 400;
+}
+
+.values-card p {
+  max-width: 390px;
+  margin: 0;
+  color: #c2c0b5;
+  font-size: 10px;
+  line-height: 1.8;
+}
+
+.values-mark {
+  justify-self: end;
+}
+
+.guarantee-banner-section {
+  padding: 28px 7.5%;
+  background: #e8e4da;
+}
+
+.guarantee-banner {
+  position: relative;
+  min-height: 220px;
+  padding: 42px clamp(28px, 6vw, 82px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  overflow: hidden;
+  border: 1px solid rgba(41, 41, 31, 0.12);
+  background:
+    radial-gradient(ellipse at 86% 30%, rgba(161, 154, 127, 0.12), transparent 35%),
+    #f5f2eb;
+}
+
+.guarantee-banner-copy {
+  max-width: 520px;
+}
+
+.guarantee-banner-copy .eyebrow {
+  margin-bottom: 13px;
+}
+
+.guarantee-banner-copy h2 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+
+.guarantee-banner-copy > p:last-child {
+  max-width: 390px;
+  margin: 13px 0 0;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.8;
+}
+
+.guarantee-banner-link {
+  position: relative;
+  z-index: 1;
+  min-height: 46px;
+  padding: 0 19px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  flex: 0 0 auto;
+  border-radius: 99px;
+  background: #33352c;
+  color: #f5f2eb;
+  font-size: 10px;
+  transition: background 180ms ease, transform 180ms ease;
+}
+
+.guarantee-banner-link:hover {
+  transform: translateY(-2px);
+  background: var(--olive);
+}
+
+.guarantee-banner-link:focus-visible {
+  outline: 2px solid var(--olive);
+  outline-offset: 3px;
+}
+
+.guarantee-banner-link svg {
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+  stroke-width: 1.25;
+}
+
+.guarantee-banner-mark {
+  position: absolute;
+  right: 12%;
+  bottom: -85px;
+  color: rgba(115, 116, 95, 0.06);
+  font-family: var(--font-serif);
+  font-size: 250px;
+  line-height: 1;
+  pointer-events: none;
+}
+
 .closing-note {
   min-height: 260px;
   padding: 55px 20px;
@@ -1274,8 +1527,7 @@ h2 em,
 }
 
 .footer-wordmark {
-  display: inline-block;
-  font-size: 20px;
+  width: 110px;
 }
 
 .site-footer > p {
@@ -1317,11 +1569,20 @@ h2 em,
     left: 6%;
   }
 
+  .hero-image-wrap {
+    left: 48%;
+  }
+
   .hero-product-note {
     bottom: 12%;
   }
 
   .collection-section {
+    padding-right: 5%;
+    padding-left: 5%;
+  }
+
+  .shop-content {
     padding-right: 5%;
     padding-left: 5%;
   }
@@ -1361,6 +1622,23 @@ h2 em,
     right: -12px;
   }
 
+  .values-section {
+    padding-right: 7%;
+    padding-left: 7%;
+    gap: 42px;
+  }
+
+  .guarantee-banner-section {
+    padding-right: 5%;
+    padding-left: 5%;
+  }
+
+  .guarantee-banner {
+    padding-right: 35px;
+    padding-left: 35px;
+    gap: 24px;
+  }
+
   .product-detail-layout {
     padding-right: 5%;
     padding-left: 5%;
@@ -1383,6 +1661,39 @@ h2 em,
     height: 65px;
     padding: 0 5%;
     grid-template-columns: 1fr auto 1fr;
+  }
+
+  .shop-content {
+    padding: 54px 17px 72px;
+  }
+
+  .shop-heading {
+    margin-bottom: 32px;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .shop-heading h1 {
+    font-size: 57px;
+  }
+
+  .shop-heading > p {
+    margin-top: 16px;
+  }
+
+  .shop-controls {
+    align-items: flex-start;
+    flex-direction: column-reverse;
+    gap: 3px;
+  }
+
+  .shop-controls .filter-list {
+    margin-bottom: 12px;
+  }
+
+  .shop-result-count {
+    margin-bottom: 12px;
   }
 
   .menu-toggle {
@@ -1429,7 +1740,7 @@ h2 em,
   }
 
   .wordmark {
-    font-size: 20px;
+    width: 112px;
   }
 
   .header-actions {
@@ -1491,6 +1802,7 @@ h2 em,
   }
 
   .hero-image-wrap {
+    inset: 24% 0 0;
     transform-origin: 50% 56%;
   }
 
@@ -1648,6 +1960,56 @@ h2 em,
     right: 6%;
     bottom: 72px;
     font-size: 7px;
+  }
+
+  .values-section {
+    padding: 66px 7%;
+    grid-template-columns: 1fr;
+    gap: 42px;
+  }
+
+  .values-intro h2 {
+    font-size: 54px;
+  }
+
+  .values-description {
+    margin-top: 19px;
+  }
+
+  .values-card {
+    padding: 19px 0;
+    grid-template-columns: 27px minmax(0, 1fr) 16px;
+    gap: 10px;
+  }
+
+  .values-card h3 {
+    font-size: 19px;
+  }
+
+  .guarantee-banner-section {
+    padding: 14px 10px;
+  }
+
+  .guarantee-banner {
+    min-height: 0;
+    padding: 30px 22px;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 23px;
+  }
+
+  .guarantee-banner-copy h2 {
+    font-size: 38px;
+  }
+
+  .guarantee-banner-mark {
+    right: -17px;
+    bottom: -53px;
+    font-size: 175px;
+  }
+
+  .guarantee-banner-link {
+    min-height: 43px;
   }
 
   .closing-note {

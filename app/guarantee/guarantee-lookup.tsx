@@ -63,9 +63,16 @@ export default function GuaranteeLookup() {
       <header className="site-header guarantee-header">
         <Link className="back-link" href="/">← Home</Link>
         <Link className="wordmark" href="/" aria-label="Kelen Eyewear home">
-          KELEN<span>®</span>
+          <Image
+            className="wordmark-logo"
+            src="/img/logo/main-logo.png"
+            alt=""
+            width={1302}
+            height={256}
+            sizes="132px"
+          />
         </Link>
-        <Link className="about-link guarantee-home-link" href="/#collection">
+        <Link className="about-link guarantee-home-link" href="/shop">
           Shop frames
         </Link>
       </header>
@@ -127,7 +134,7 @@ export default function GuaranteeLookup() {
                       Check the number and try again. You can also browse our
                       current frames below.
                     </p>
-                    <Link className="text-link" href="/#collection">
+                    <Link className="text-link" href="/shop">
                       Browse frames <span aria-hidden="true">→</span>
                     </Link>
                   </div>
@@ -152,12 +159,19 @@ export default function GuaranteeLookup() {
 
       <footer className="site-footer guarantee-footer">
         <Link className="wordmark footer-wordmark" href="/" aria-label="Kelen Eyewear home">
-          KELEN<span>®</span>
+          <Image
+            className="wordmark-logo"
+            src="/img/logo/main-logo.png"
+            alt=""
+            width={1302}
+            height={256}
+            sizes="110px"
+          />
         </Link>
         <p>Independent by nature. Kelen by design.</p>
         <div className="footer-bottom">
           <span>© Kelen Eyewear 2025</span>
-          <Link href="/#collection">Shop frames</Link>
+          <Link href="/shop">Shop frames</Link>
           <Link href="/">Back to home ↑</Link>
         </div>
       </footer>
